@@ -1,0 +1,43 @@
+
+services:
+  catalogue:
+    build: ./catalogue
+    container_name: catalogue-service
+    ports:
+      - "8001:8001"
+    volumes:
+      - catalogue_data:/data
+    networks:
+      - ecommerce-network
+
+  commandes:
+    build: ./commandes
+    container_name: commandes-service
+    ports:
+      - "8002:8002"
+    volumes:
+      - commandes_data:/data
+    depends_on:
+      - catalogue
+      - notifications
+    networks:
+      - ecommerce-network
+
+  notifications:
+    build: ./notifications
+    container_name: notifications-service
+    ports:
+      - "8003:8003"
+    volumes:
+      - notifications_data:/data
+    networks:
+      - ecommerce-network
+
+volumes:
+  catalogue_data:
+  commandes_data:
+  notifications_data:
+
+networks:
+  ecommerce-network:
+    driver: bridge
